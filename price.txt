@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ValuePilot 客户定价体检报告本地演示" />
+  <title>ValuePilot · 客户定价体检</title>
+  <style>
+:root{--ink:#15243a;--muted:#6f7b8c;--line:#dfe6ed;--navy:#0d2b45;--navy2:#173e5e;--teal:#168c83;--teal2:#25aa9b;--green:#2f8f69;--amber:#d88b20;--red:#cc4b55;--bg:#edf1f3;--card:#fff;--shadow:0 14px 34px rgba(21,36,58,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"SF Pro Display","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px}.shell{min-height:100vh;display:grid;grid-template-columns:220px 1fr}.sidebar{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#0b2942,#123a59);padding:25px 18px;color:#fff;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:18px;letter-spacing:.2px;margin:0 8px 36px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#31c5b2,#1a8f88);box-shadow:inset 0 1px rgba(255,255,255,.35)}nav{display:grid;gap:6px}.nav-label{font-size:9px;color:#7898af;letter-spacing:1.4px;margin:0 14px 7px}.nav-item{border:0;background:none;color:#b9c9d6;padding:12px 14px;border-radius:10px;text-align:left;font:inherit;font-weight:600;display:flex;gap:12px;align-items:center;cursor:pointer}.nav-item span{font-size:10px;width:20px;color:#6f9ab5}.nav-item:hover,.nav-item.active{background:rgba(255,255,255,.1);color:#fff}.nav-item.active{box-shadow:inset 3px 0 #3ed0bd}.sidebar-note{margin-top:auto;border-top:1px solid rgba(255,255,255,.12);padding:20px 10px 6px;display:grid;gap:5px}.sidebar-note .eyebrow{color:#84a2b8}.sidebar-note small{color:#8ba4b6}main{padding:0 34px 60px;min-width:0;max-width:1660px;width:100%;margin:auto}.topbar{height:94px;display:flex;justify-content:space-between;align-items:center}.breadcrumb{margin:0 0 4px;color:#8792a0;font-size:10px;letter-spacing:.8px}.topbar h1{margin:0;font-size:24px;letter-spacing:-.4px}.top-actions{display:flex;gap:10px;align-items:center}.customer-select{height:52px;min-width:290px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 13px;display:grid;box-shadow:0 3px 10px rgba(21,36,58,.03)}.customer-select span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}.customer-select select{border:0;outline:0;background:transparent;color:var(--ink);font:600 12px inherit}.secondary-button,.report-button{height:43px;border-radius:8px;padding:0 14px;font:650 11px inherit;cursor:pointer}.secondary-button{background:#fff;border:1px solid var(--line);color:var(--ink)}.report-button{border:0;background:#153f5d;color:#fff}.report-cover{background:#fff;border-top:5px solid var(--teal);border-bottom:1px solid var(--line);padding:26px 28px;display:flex;justify-content:space-between;align-items:center}.report-cover h2{font-family:Georgia,"Songti SC",serif;font-size:27px;margin:7px 0 6px}.report-cover p{margin:0;color:var(--muted);font-size:11px}.report-type{font-size:9px;color:var(--teal);letter-spacing:1.5px;font-weight:800}.report-stamp{border-left:1px solid var(--line);padding-left:28px;display:grid;grid-template-columns:auto auto;gap:5px 15px}.report-stamp span{font-size:8px;color:var(--muted);letter-spacing:.8px}.report-stamp strong{font-size:10px}.client-strip{background:#fff;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:19px 28px;display:flex;align-items:center;justify-content:space-between;gap:25px}.field-label{font-size:9px;color:var(--muted);letter-spacing:.8px}.client-title{display:flex;gap:14px;align-items:center;min-width:360px}.company-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#dcefeb;color:#14796f;font-weight:800;font-size:17px}.client-title h2{margin:2px 0 5px;font-size:17px}.client-title p{margin:0;color:var(--muted);font-size:12px}.client-facts{display:flex;align-items:center;flex:1;justify-content:flex-end}.client-facts div{min-width:130px;padding:0 22px;border-left:1px solid var(--line);display:grid;gap:5px}.client-facts span{font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:#8c97a5}.client-facts strong{font-size:12px;white-space:nowrap}.chapter-title{display:flex;align-items:center;gap:12px;margin:30px 3px 11px}.chapter-title>span{font:700 10px Georgia,serif;color:#fff;background:var(--teal);width:27px;height:27px;border-radius:50%;display:grid;place-items:center}.chapter-title small{font-size:8px;letter-spacing:1.2px;color:var(--teal);font-weight:800}.chapter-title h2{font:700 18px Georgia,"Songti SC",serif;margin:1px 0 0}.health-hero{display:grid;grid-template-columns:1fr 385px;gap:0;border:1px solid var(--line);background:#fff}.score-panel,.risk-summary{background:linear-gradient(135deg,#0e2e49,#174663);border-radius:0;color:#fff;box-shadow:none}.score-panel{padding:31px 34px;display:flex;gap:28px;align-items:center;position:relative;overflow:hidden}.score-panel:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(46,206,185,.14),transparent 68%);right:-80px;top:-100px}.score-ring{--size:152px;width:var(--size);height:var(--size);border-radius:50%;display:grid;place-items:center;flex:0 0 auto;background:conic-gradient(#34c5b2 calc(var(--score)*1%),rgba(255,255,255,.12) 0);position:relative}.score-ring:before{content:"";position:absolute;inset:11px;background:#123650;border-radius:50%}.score-ring div{position:relative;text-align:center}.score-ring strong{font-size:48px;line-height:1}.score-ring span{display:block;color:#9db5c5;font-size:11px;margin-top:5px}.status-pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700}.status-pill i{width:7px;height:7px;border-radius:50%;background:currentColor}.status-pill.green{color:#93ead9;background:rgba(38,190,167,.15)}.status-pill.amber{color:#9b6312;background:#fff0d6}.score-copy h2{font-size:24px;margin:12px 0 8px;letter-spacing:-.5px}.score-copy>p{max-width:690px;color:#bed0dc;line-height:1.7;margin:0}.score-meta{display:flex;gap:24px;margin-top:20px;color:#9eb6c5;font-size:12px}.score-meta b{color:#fff;margin-left:4px}.risk-summary{background:#fff;color:var(--ink);padding:23px;border-left:1px solid var(--line)}.summary-title{display:flex;justify-content:space-between;align-items:center;font-weight:700}.text-button{border:0;background:none;color:var(--teal);font:600 11px inherit;cursor:pointer}.result-counts{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;border:1px solid var(--line)}.result-counts div{padding:14px;text-align:center;border-right:1px solid var(--line);position:relative}.result-counts div:last-child{border:0}.result-counts strong{display:block;font-size:23px}.result-counts small{color:var(--muted)}.dot{position:absolute;top:10px;right:10px;width:7px;height:7px;border-radius:50%}.dot.red{background:var(--red)}.dot.amber{background:var(--amber)}.dot.green{background:var(--green)}.priority-card{background:#fff8ed;border:1px solid #f5dfba;padding:14px 15px}.priority-card>span{font-size:10px;color:#a76a16;text-transform:uppercase;letter-spacing:.7px}.priority-card strong{display:block;margin:6px 0;font-size:14px}.priority-card p{color:#8b6840;font-size:11px;line-height:1.6;margin:0}.section-card{margin-top:0;background:#fff;border:1px solid var(--line);border-radius:0;padding:24px;box-shadow:none}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.section-head h2{margin:3px 0 4px;font-size:16px}.section-head p{margin:0;color:var(--muted);font-size:11px}.section-head.compact{align-items:center}.section-kicker{color:var(--teal);font-size:8px;font-weight:800;letter-spacing:1.2px}.segmented,.mini-filter{background:#edf2f4;border-radius:6px;padding:3px;display:flex}.segmented button,.mini-filter button{border:0;background:none;border-radius:5px;padding:8px 13px;font:600 11px inherit;color:#6b7787;cursor:pointer}.segmented button.active,.mini-filter button.active{background:#fff;color:var(--ink);box-shadow:0 2px 7px rgba(21,36,58,.09)}.product-table-head{display:grid;grid-template-columns:1.4fr 1.2fr 1fr .8fr 1fr 1fr;gap:15px;margin-top:18px;background:#eef3f4;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 14px;color:#687687;font-size:9px;font-weight:700}.product-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:0}.product-card{display:grid;grid-template-columns:1.4fr 1.2fr 1fr .8fr 1fr 1fr;gap:15px;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 14px;min-width:0;transition:.2s}.product-card:hover{background:#f7faf9;box-shadow:none;transform:none}.product-identity{display:flex;align-items:center;gap:10px}.product-icon{width:30px;height:30px;border-radius:50%;background:#e3f2ef;color:#17877d;display:grid;place-items:center;font-weight:800}.product-card h3{font-size:12px;margin:0 0 3px}.product-code{font-size:9px;color:#8a95a2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.product-status{font-size:9px;padding:4px 7px;border-radius:999px;background:#e7f4ee;color:#317a5c;width:max-content}.product-value{font-size:17px;font-weight:800;margin:0}.product-sub{display:block;color:var(--muted);font-size:9px;margin:0}.bar{height:5px;background:#edf1f3;border-radius:999px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#35b7a8,#16877f)}.product-foot{margin:0;padding:0;border:0;display:block;font-size:11px;color:var(--ink)}.product-foot b{color:var(--ink)}.exam-result{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:700;color:var(--green)}.exam-result:before{content:"✓";width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#e5f3ed}.legend{display:flex;gap:22px;margin-top:16px;color:var(--muted);font-size:10px}.legend span{display:flex;gap:6px;align-items:center}.legend-mark{width:7px;height:7px;border-radius:50%}.premium{background:#1c8a78}.middle{background:#d9a340}.concession{background:#c85b66}.two-column{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(380px,.9fr);gap:14px}.two-column .section-card{margin-top:0}.right-stack{display:grid;gap:14px}.rule-list{margin-top:16px;display:grid;gap:0;border-top:1px solid var(--line)}.rule-item{display:grid;grid-template-columns:30px 1fr auto 22px;gap:11px;align-items:center;padding:12px 11px;border:0;border-bottom:1px solid var(--line);border-radius:0;cursor:pointer;transition:.2s}.rule-item:hover{background:#f8fafb}.rule-state{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:11px}.rule-state.pass{background:#e5f3ed;color:#277555}.rule-state.warning{background:#fff0d8;color:#a96b18}.rule-state.fail{background:#fbe6e8;color:#b53c47}.rule-copy strong{display:block;font-size:12px}.rule-copy span{display:block;color:var(--muted);font-size:10px;margin-top:3px}.rule-tag{font-size:9px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 7px}.rule-arrow{color:#96a1ad}.forecast-card{padding-bottom:19px}.forecast-number{display:flex;justify-content:space-between;margin:17px 0 2px}.forecast-number span{font-size:10px;color:var(--muted)}.forecast-number strong{display:block;font-size:26px;margin:3px 0}.forecast-number small{color:var(--muted)}.forecast-number small b{color:var(--red)}.confidence{text-align:right}.confidence strong{font-size:17px}.forecast-chart{width:100%;height:auto;overflow:visible}.grid-lines line{stroke:#e7ecef;stroke-width:1}.area{fill:url(#area)}.line{fill:none;stroke-width:3;stroke-linecap:round}.actual{stroke:#1a9387}.projected{stroke:#1a9387;stroke-dasharray:6 6}.event-line{stroke:#dc9a37;stroke-dasharray:3 5}.forecast-chart circle{fill:#dc9a37;stroke:#fff;stroke-width:3}.forecast-chart text{fill:#8a95a2;font-size:10px}.forecast-reasons{border-top:1px solid var(--line);padding-top:13px;display:grid;gap:8px;font-size:10px;color:#586678}.forecast-reasons>span{font-weight:700;color:var(--ink)}.forecast-reasons div{display:flex;gap:7px}.forecast-reasons b{color:var(--teal)}.opportunity-card{display:flex;gap:17px;align-items:flex-start;background:linear-gradient(135deg,#f5fbf9,#fff)}.opportunity-icon{width:43px;height:43px;border-radius:50%;background:#dff1ed;display:grid;place-items:center;color:#17877d;font-size:21px}.opportunity-card h3{margin:4px 0 7px}.opportunity-card p{color:var(--muted);font-size:11px;line-height:1.6;margin:0 0 13px}.primary-button{border:0;background:#153f5d;color:#fff;padding:9px 13px;border-radius:5px;font:600 10px inherit;cursor:pointer}.expert-section{display:grid;grid-template-columns:50px 1.1fr 1fr;gap:20px;align-items:start;border-left:4px solid var(--teal)}.expert-avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#173e5e,#1b8e84);font-weight:800}.expert-copy h2{margin:4px 0 8px;font-size:18px}.expert-copy p{color:#59687a;line-height:1.7;margin:0}.actions{display:grid;gap:8px}.actions>div{display:flex;gap:10px;border-bottom:1px solid var(--line);padding:0 0 9px}.actions>div:last-child{border:0}.actions>div>span{color:var(--teal);font-size:10px;font-weight:800}.actions p{margin:0}.actions b,.actions small{display:block}.actions b{font-size:11px}.actions small{color:var(--muted);margin-top:3px;font-size:9px}.report-footer{margin-top:18px;border-top:2px solid var(--navy);background:#fff;padding:20px 24px;display:grid;grid-template-columns:1fr 1fr 220px;gap:25px}.report-footer div{display:grid;gap:4px}.report-footer span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}.report-footer strong{font-size:11px}.signature{border-left:1px solid var(--line);padding-left:25px}.signature b{font:italic 22px Georgia,serif;color:var(--teal)}dialog{width:min(650px,calc(100vw - 30px));border:0;border-radius:12px;padding:30px;box-shadow:0 30px 90px rgba(9,25,39,.3);color:var(--ink)}dialog::backdrop{background:rgba(9,28,43,.55);backdrop-filter:blur(4px)}.dialog-close{position:absolute;right:18px;top:15px;border:0;background:#eef2f4;width:30px;height:30px;border-radius:50%;font-size:18px;color:#697686;cursor:pointer}.dialog-summary{color:var(--muted);line-height:1.6}.evidence-timeline{margin:20px 0;display:grid;gap:12px}.evidence-step{border-left:2px solid #b9dcd7;padding:2px 0 2px 16px}.evidence-step span{font-size:9px;color:var(--teal);font-weight:800;letter-spacing:.7px}.evidence-step strong{display:block;margin:4px 0;font-size:12px}.evidence-step p{margin:0;color:var(--muted);font-size:11px}.dialog-note{background:#f3f7f8;border-radius:7px;padding:14px}.dialog-note p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}.toast{position:fixed;right:26px;bottom:26px;background:#102f48;color:#fff;padding:12px 16px;border-radius:7px;box-shadow:0 12px 30px rgba(9,28,43,.25);font-size:11px;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:none}
+@media(max-width:1200px){.shell{grid-template-columns:78px 1fr}.sidebar{padding:24px 11px}.brand span:last-child,.nav-item:not(.active){font-size:0}.brand{justify-content:center;margin-left:0;margin-right:0}.nav-item{justify-content:center}.nav-item span{font-size:17px}.sidebar-note{display:none}.health-hero{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(3,1fr)}.two-column{grid-template-columns:1fr}.client-facts div{padding:0 13px;min-width:100px}}
+@media(max-width:760px){.shell{display:block}.sidebar{display:none}main{padding:0 15px 35px}.topbar{height:auto;padding:18px 0;align-items:flex-start;gap:14px;flex-direction:column}.top-actions{width:100%}.customer-select{min-width:0;width:100%}.client-strip{align-items:flex-start;display:grid}.client-facts{display:grid;grid-template-columns:repeat(2,1fr);width:100%}.client-facts div{border:0;border-top:1px solid var(--line);padding:11px 5px}.health-hero{display:block}.risk-summary{margin-top:14px}.score-panel{display:grid;padding:25px}.score-ring{--size:125px}.score-copy h2{font-size:20px}.score-meta{display:grid;gap:5px}.product-grid{grid-template-columns:repeat(2,1fr)}.expert-section{grid-template-columns:45px 1fr}.actions{grid-column:1/-1}.section-card{padding:18px}.section-head{align-items:flex-start;flex-direction:column}.segmented{align-self:stretch}.segmented button{flex:1}}
+@media(max-width:1200px){.product-grid{grid-template-columns:1fr}.product-table-head,.product-card{grid-template-columns:1.35fr 1fr 1fr .8fr 1fr .8fr}.report-cover{margin-top:0}}
+@media(max-width:760px){.top-actions{display:grid;grid-template-columns:1fr 1fr}.customer-select{grid-column:1/-1}.report-cover{display:grid;gap:20px}.report-stamp{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.product-table-head{display:none}.product-grid{display:grid;grid-template-columns:1fr}.product-card{grid-template-columns:1fr 1fr;gap:10px 16px;border:1px solid var(--line);margin-top:10px}.product-identity{grid-column:1/-1}.product-status{justify-self:start}.product-value{font-size:20px}.report-footer{grid-template-columns:1fr}.signature{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}}
+@media print{.sidebar,.topbar,.segmented,.mini-filter,.text-button,.primary-button,.toast{display:none!important}.shell{display:block}main{padding:0;max-width:none}.report-cover{border-top-color:#168c83}.chapter-title{break-after:avoid}.section-card,.health-hero,.client-strip{break-inside:avoid}.two-column{display:block}.right-stack{margin-top:12px}.report-footer{break-inside:avoid}body{background:#fff}}
+
+/* Cash behaviour, forecasting and money-flow chapter */
+.hidden{display:none!important}.model-details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.model-details summary{cursor:pointer;color:var(--teal);font-size:11px;font-weight:750}.model-details p{font-size:10px;line-height:1.65;color:var(--muted);margin:10px 0 0}.model-flow{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.model-flow span{background:#edf7f5;border:1px solid #cde5e1;padding:6px 8px;color:#245f5a;font-size:9px;font-weight:700}.model-flow i{color:#8fa1ab;font-style:normal}
+.behaviour-summary{display:grid;grid-template-columns:230px 1fr;gap:0;padding:0;overflow:hidden}.behaviour-score{background:linear-gradient(145deg,#102f48,#176a6a);color:#fff;padding:25px;display:grid;align-content:center;gap:8px}.behaviour-score span,.behaviour-score small{color:#9fc5c6;font-size:9px;letter-spacing:.7px}.behaviour-score strong{font:700 19px/1.45 Georgia,"Songti SC",serif}.behaviour-narrative{padding:23px 26px 13px}.behaviour-narrative p{font-size:12px;line-height:1.85;color:#536374;margin:8px 0 0}.behaviour-narrative strong{color:#173f5d}.pattern-tags{grid-column:2;padding:0 26px 21px;display:flex;gap:7px;flex-wrap:wrap}.pattern-tags span{font-size:9px;background:#eef5f5;color:#28766f;border:1px solid #d9e9e6;padding:5px 8px;border-radius:999px}
+.payment-forecast-card{margin-top:14px}.chart-controls{display:flex;gap:9px;flex-wrap:wrap}.forecast-kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:19px 0 12px}.forecast-kpis>div{padding:14px 16px;border-right:1px solid var(--line);display:grid;gap:4px}.forecast-kpis>div:last-child{border-right:0}.forecast-kpis span{font-size:9px;color:var(--muted)}.forecast-kpis strong{font-size:18px}.forecast-kpis small{font-size:9px;color:var(--muted)}.forecast-kpis .up{color:var(--green)}.payment-chart-wrap{position:relative;border:1px solid #e2e9ed;background:#fbfcfc;padding:11px 10px 8px}.y-label{position:absolute;top:13px;left:16px;font-size:9px;color:#748291;z-index:2}.payment-chart{width:100%;height:auto;min-height:270px}.chart-grid line{stroke:#e8edef;stroke-width:1}.chart-axis text,.forecast-label,.event-marker text{fill:#81909c;font-size:10px}.forecast-zone{fill:#edf6f5;opacity:.7}.forecast-divider{stroke:#76aca5;stroke-width:1;stroke-dasharray:4 5}.forecast-label{fill:#2a8279;font-weight:800;letter-spacing:1px}.series{fill:none;stroke-width:3;stroke-linecap:round}.series.rmb{stroke:#0c8078}.series.fcy{stroke:#38658d}.forecast-series{stroke-dasharray:8 7}.event-marker line{stroke:#d39537;stroke-dasharray:4 5}.event-marker circle{fill:#d39537;stroke:#fff;stroke-width:3}.chart-legend{display:flex;gap:20px;padding:4px 12px 2px;color:#687687;font-size:9px}.chart-legend span{display:flex;align-items:center;gap:6px}.chart-legend i{display:inline-block;width:24px;height:3px}.line-rmb{background:#0c8078}.line-fcy{background:#38658d}.line-forecast{border-top:3px dashed #6a8f8c;height:0!important}.pattern-findings{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-top:0}.pattern-findings>div{padding:13px 15px;display:flex;gap:9px;border-right:1px solid var(--line)}.pattern-findings>div:last-child{border-right:0}.pattern-findings span{color:var(--teal);font:700 10px Georgia,serif}.pattern-findings p{margin:0;color:#657485;font-size:9px;line-height:1.6}.pattern-findings b{display:block;color:var(--ink);font-size:10px}
+.analysis-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin-top:14px}.analysis-grid .section-card{margin:0}.total-badge{font-size:10px;font-weight:800;color:#176f68;background:#e8f4f1;padding:7px 9px}.bank-flow{display:grid;grid-template-columns:150px 55px 1fr;align-items:center;margin-top:18px;min-height:255px}.flow-origin{background:#133d5b;color:#fff;padding:22px 15px;display:grid;gap:7px;text-align:center}.flow-origin span,.flow-origin small{font-size:9px;color:#a9c1d1}.flow-origin strong{font-size:20px}.flow-lines{height:225px;position:relative}.flow-lines i{position:absolute;top:var(--y);left:0;width:100%;height:2px;background:linear-gradient(90deg,#7cb1ab,#d9e8e6);opacity:calc(.25 + var(--w)*.07)}.bank-destinations{display:grid;gap:7px}.bank-node{border:1px solid var(--line);border-left:3px solid #86b9b3;background:#fff;padding:9px 11px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:3px;cursor:pointer;color:var(--ink)}.bank-node b{font-size:11px}.bank-node span{font-size:10px;font-weight:750;color:#1d756f}.bank-node small{grid-column:1/-1;color:var(--muted);font-size:8px}.bank-node:hover,.bank-node.active{background:#edf7f5;border-color:#73aaa4}.selected-bank-detail,.narrative-insight,.flow-detail{border-left:3px solid var(--teal);background:#f2f7f7;padding:11px 13px}.selected-bank-detail span,.narrative-insight span,.flow-detail span{font-size:8px;color:var(--teal);letter-spacing:.8px;font-weight:800}.selected-bank-detail p,.narrative-insight p,.flow-detail p{margin:4px 0 0;font-size:10px;line-height:1.6;color:#59697a}.word-cloud{min-height:260px;padding:25px 12px;display:flex;align-items:center;justify-content:center;align-content:center;gap:13px 17px;flex-wrap:wrap}.word-cloud button{border:0;background:none;color:var(--c);font-size:calc(var(--s)*1px);font-weight:750;cursor:pointer;padding:2px;transition:.15s}.word-cloud button:hover,.word-cloud button.active{transform:scale(1.08);text-decoration:underline;text-underline-offset:4px}.word-ranking{min-height:260px;padding:14px 0}.word-ranking>div{display:grid;grid-template-columns:1fr 60px 75px;gap:10px;padding:12px 8px;border-bottom:1px solid var(--line);font-size:10px}.word-ranking span{color:var(--muted)}.word-ranking strong{text-align:right;color:#1b716b}
+.full-flow-card{margin-top:14px}.flow-period{display:flex;border:1px solid var(--line)}.flow-period button{border:0;border-right:1px solid var(--line);background:#fff;padding:8px 11px;font:600 10px inherit;color:var(--muted);cursor:pointer}.flow-period button:last-child{border-right:0}.flow-period button.active{background:#153f5d;color:#fff}.money-flow-map{height:410px;position:relative;margin-top:20px;background:linear-gradient(90deg,#fafcfc 0 33%,#f0f7f6 33% 66%,#fafcfc 66%);border:1px solid var(--line);padding:23px 26px;display:grid;grid-template-columns:190px 190px 220px;justify-content:space-between}.flow-connectors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.flow-connectors path{fill:none;stroke:#87b3ae;stroke-width:2;opacity:.45}.flow-column{position:relative;z-index:1;display:grid;align-content:start;gap:8px}.flow-column-title{font-size:8px;color:#758696;font-weight:800;letter-spacing:.8px;margin-bottom:4px}.flow-node,.flow-hub{border:1px solid #d9e3e6;background:#fff;color:var(--ink);cursor:pointer;text-align:left;padding:10px 12px;display:grid;gap:3px;box-shadow:0 3px 10px rgba(21,36,58,.04)}.flow-node b{font-size:10px}.flow-node strong{font-size:14px;color:#164a68}.flow-node small,.flow-hub small{font-size:8px;color:var(--muted)}.flow-node:hover,.flow-node.active,.flow-hub:hover,.flow-hub.active{border-color:#2f968c;box-shadow:0 5px 16px rgba(25,117,108,.12);transform:translateY(-1px)}.bank-hub{align-content:center}.flow-hub{background:#123c59;color:#fff;text-align:center;padding:22px 15px;border-color:#123c59}.flow-hub span,.flow-hub small{color:#aec6d5}.flow-hub strong{font-size:21px}.bank-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}.bank-actions span{font-size:8px;text-align:center;background:#dceeea;color:#286b65;padding:5px}.flow-detail{margin-top:12px}.balance-reconciliation{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:12px;border-top:1px solid var(--line);padding-top:14px}.balance-reconciliation>div{display:grid;gap:3px;text-align:center}.balance-reconciliation span{font-size:8px;color:var(--muted)}.balance-reconciliation strong{font-size:14px}.balance-reconciliation>i{font-style:normal;color:#8996a3}.balance-reconciliation .closing{background:#e7f3f0;padding:7px 12px}.recon-pass{font-size:9px;color:var(--green);margin-left:10px}
+@media(max-width:1050px){.forecast-kpis{grid-template-columns:repeat(2,1fr)}.forecast-kpis>div:nth-child(2){border-right:0}.forecast-kpis>div:nth-child(-n+2){border-bottom:1px solid var(--line)}.analysis-grid{grid-template-columns:1fr}.money-flow-map{grid-template-columns:170px 170px 190px}.flow-connectors{display:none}}
+@media(max-width:760px){.behaviour-summary{grid-template-columns:1fr}.pattern-tags{grid-column:1}.chart-controls{width:100%}.forecast-kpis{grid-template-columns:1fr}.forecast-kpis>div{border-right:0;border-bottom:1px solid var(--line)!important}.pattern-findings{grid-template-columns:1fr}.pattern-findings>div{border-right:0;border-bottom:1px solid var(--line)}.bank-flow{grid-template-columns:1fr;gap:10px}.flow-lines{display:none}.money-flow-map{height:auto;display:grid;grid-template-columns:1fr;gap:16px;background:#fafcfc}.bank-hub{align-content:start}.balance-reconciliation{flex-wrap:wrap}.word-cloud{min-height:220px}.word-cloud button{font-size:calc(var(--s)*.8px)}}
+
+/* Deep behaviour insights */
+.insight-lab{margin-top:14px}.insight-filters{display:flex;border:1px solid var(--line);background:#f2f5f6}.insight-filters button{border:0;border-right:1px solid var(--line);background:transparent;padding:8px 11px;color:#697888;font:650 9px inherit;cursor:pointer}.insight-filters button:last-child{border-right:0}.insight-filters button.active{background:#153f5d;color:#fff}.insight-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);gap:14px;margin-top:18px}.insight-grid{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line)}.insight-card{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;text-align:left;padding:14px 15px;cursor:pointer;min-height:124px;display:grid;align-content:start;gap:6px;color:var(--ink)}.insight-card:nth-child(even){border-right:0}.insight-card:hover,.insight-card.active{background:#f0f8f6;box-shadow:inset 3px 0 var(--teal)}.insight-index{font-size:8px;color:var(--teal);font-weight:800;letter-spacing:.7px}.insight-card b{font-size:12px}.insight-card p{font-size:9px;line-height:1.55;color:#657485;margin:0}.insight-card small{font-size:8px;color:#8793a0}.insight-detail{background:#102f48;color:#fff;padding:20px 21px;min-height:100%}.insight-detail-head{display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(255,255,255,.13);padding-bottom:12px}.insight-detail-head span{font-size:8px;color:#69c9bd;letter-spacing:.8px}.insight-detail-head b{font-size:10px}.insight-detail-head em{margin-left:auto;font-style:normal;color:#8ee2d8;background:rgba(54,194,177,.13);padding:4px 7px;font-size:8px}.insight-detail h3{font:700 18px/1.45 Georgia,"Songti SC",serif;margin:17px 0 8px}.insight-detail>p{color:#b9cbd7;line-height:1.65;font-size:10px;margin:0 0 16px}.evidence-bars{display:grid;gap:8px;margin:14px 0 18px}.evidence-bars>div{display:grid;grid-template-columns:67px 1fr 36px;align-items:center;gap:8px;font-size:8px}.evidence-bars span{color:#afc3d0}.evidence-bars i{height:5px;background:linear-gradient(90deg,#32b9a9 var(--v),rgba(255,255,255,.12) var(--v));border-radius:99px}.evidence-bars b{text-align:right;font-size:9px}.insight-proof,.insight-action{padding:11px 12px;margin-top:9px;background:rgba(255,255,255,.06);border-left:2px solid #55c4b6}.insight-action{border-color:#e3a444}.insight-proof span,.insight-action span{font-size:8px;color:#6bd0c3;font-weight:800;letter-spacing:.7px}.insight-action span{color:#f0bc6d}.insight-proof p,.insight-action p{font-size:9px;line-height:1.6;color:#c2d1da;margin:4px 0 0}
+
+/* Multi-level money-flow explorer */
+.flow-explorer{margin-top:12px;border:1px solid #cfdde1;background:#f8fbfb}.explorer-head{min-height:52px;background:#143d59;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}.explorer-head>div>span{font-size:7px;color:#69c7bc;letter-spacing:1px;font-weight:800}.explorer-head>button{width:27px;height:27px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;font-size:18px}.explorer-breadcrumb{display:flex;align-items:center;gap:7px;margin-top:4px}.explorer-breadcrumb button,.explorer-breadcrumb b,.explorer-breadcrumb strong{border:0;background:none;color:#fff;padding:0;font:650 10px inherit}.explorer-breadcrumb button{text-decoration:underline;cursor:pointer}.explorer-breadcrumb strong{color:#8fd7ce}.explorer-breadcrumb i{font-style:normal;color:#7c99aa}.explorer-empty{padding:22px;text-align:center}.explorer-empty b{font-size:11px}.explorer-empty p{font-size:9px;color:var(--muted);margin:5px 0 0}.explorer-body{display:grid;grid-template-columns:330px 1fr;min-height:390px}.counterparty-list{border-right:1px solid var(--line);background:#fff}.list-head{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-bottom:1px solid var(--line)}.list-head span{font-size:9px;font-weight:800;color:#405267}.list-head small{font-size:8px;color:var(--muted)}.counterparty-item{width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;padding:12px;display:grid;grid-template-columns:1fr auto;text-align:left;gap:10px;cursor:pointer;color:var(--ink)}.counterparty-item:hover,.counterparty-item.active{background:#ebf6f3;box-shadow:inset 3px 0 var(--teal)}.counterparty-item>div,.counterparty-item>span{display:grid;gap:4px}.counterparty-item>span{text-align:right}.counterparty-item b{font-size:10px}.counterparty-item strong{font-size:11px;color:#176f68}.counterparty-item small{font-size:7px;color:var(--muted)}.counterparty-detail{padding:16px 18px;background:#fbfcfc}.cp-title{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:12px}.cp-title span{font-size:8px;color:var(--teal);font-weight:800}.cp-title h3{margin:3px 0;font-size:15px}.cp-title p{margin:0;color:var(--muted);font-size:9px}.cp-title>b{font-size:20px;color:#164a68}.cp-kpis{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:12px 0}.cp-kpis>div{padding:9px 11px;border-right:1px solid var(--line);display:grid;gap:3px}.cp-kpis>div:last-child{border-right:0}.cp-kpis span{font-size:7px;color:var(--muted)}.cp-kpis strong{font-size:12px}.cp-keywords{display:flex;gap:10px;align-items:center}.cp-keywords span{font-size:8px;color:var(--teal);font-weight:800}.cp-keywords p{font-size:9px;margin:0}.mini-trend{height:52px;display:flex;align-items:end;gap:5px;border-bottom:1px solid #bdcbcf;padding:5px 3px 0;margin:8px 0 13px}.mini-trend i{flex:1;background:linear-gradient(#2a9c90,#8bc8c1);min-height:3px}.transaction-samples{border:1px solid var(--line);background:#fff}.transaction-samples table{border-collapse:collapse;width:100%;font-size:8px}.transaction-samples th,.transaction-samples td{text-align:left;border-top:1px solid var(--line);padding:7px 8px}.transaction-samples th{color:var(--muted);font-weight:700}.transaction-samples td:nth-child(2){font-weight:800;color:#164a68}.transaction-samples button{border:0;background:none;color:var(--teal);font:700 8px inherit;cursor:pointer}.cp-ai{margin-top:11px;background:#e9f4f2;border-left:3px solid var(--teal);padding:9px 11px}.cp-ai span{font-size:8px;color:var(--teal);font-weight:800}.cp-ai p{font-size:9px;color:#4f6471;line-height:1.55;margin:3px 0 0}
+@media(max-width:1100px){.insight-layout{grid-template-columns:1fr}.explorer-body{grid-template-columns:280px 1fr}}
+@media(max-width:760px){.insight-filters{width:100%;overflow:auto}.insight-grid{grid-template-columns:1fr}.insight-card{border-right:0}.explorer-body{grid-template-columns:1fr}.counterparty-list{border-right:0}.counterparty-detail{padding:13px 11px}.cp-kpis{grid-template-columns:1fr}.cp-kpis>div{border-right:0;border-bottom:1px solid var(--line)}.transaction-samples{overflow:auto}.transaction-samples table{min-width:540px}}
+.transaction-dialog{width:min(690px,calc(100vw - 30px))}.transaction-close{position:absolute;right:18px;top:15px;border:0;background:#eef2f4;width:30px;height:30px;border-radius:50%;font-size:18px;color:#697686;cursor:pointer}.transaction-document{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin:18px 0}.transaction-document>div{padding:13px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:5px}.transaction-document>div:nth-child(even){border-right:0}.transaction-document .wide{grid-column:1/-1;border-right:0}.transaction-document span{font-size:8px;color:var(--muted);letter-spacing:.6px}.transaction-document strong{font-size:11px}.transaction-document .wide strong{color:#174864}
+
+</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">V</span><span>ValuePilot</span></div>
+      <nav aria-label="报告目录">
+        <p class="nav-label">报告目录</p>
+        <button class="nav-item active" data-target="reportSummary"><span>01</span>综合结论</button>
+        <button class="nav-item" data-target="productExam"><span>02</span>产品检查</button>
+        <button class="nav-item" data-target="aiExam"><span>03</span>AI 检查</button>
+        <button class="nav-item" data-target="fundFlowChapter"><span>04</span>资金行为</button>
+        <button class="nav-item" data-target="expertView"><span>05</span>专家意见</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="eyebrow">DATA AS OF</span>
+        <strong>2026-10-31</strong>
+        <small>Mock data · v0.8</small>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="breadcrumb">VALUEPILOT · PRICING HEALTH EXAMINATION</p>
+          <h1>客户定价体检报告</h1>
+        </div>
+        <div class="top-actions">
+          <label class="customer-select">
+            <span>当前客户</span>
+            <select id="customerSelect">
+              <option value="voyage">上海远航新能源设备有限公司</option>
+              <option value="cloud">深圳云帆智能科技有限公司</option>
+              <option value="chip">苏州恒芯半导体有限公司</option>
+            </select>
+          </label>
+          <button class="secondary-button" id="rerunButton">重新分析</button>
+          <button class="report-button" id="printButton">打印 / 导出 PDF</button>
+        </div>
+      </header>
+
+      <section class="report-cover" id="reportSummary">
+        <div><span class="report-type">CUSTOMER PRICING HEALTH REPORT</span><h2>企业客户定价健康检查</h2><p>对客户价格、收入贡献、交易行为、存款变化和外部信息进行综合检查</p></div>
+        <div class="report-stamp"><span>REPORT NO.</span><strong>VP-2026-0001</strong><span>检查日期</span><strong>2026-10-31</strong></div>
+      </section>
+
+      <section class="client-strip">
+        <div class="client-title">
+          <div class="company-avatar">远</div>
+          <div><span class="field-label">受检客户</span><h2 id="customerName">上海远航新能源设备有限公司</h2><p><span id="customerId">CUST000001</span> · <span id="groupName">远航科技集团</span></p></div>
+        </div>
+        <div class="client-facts">
+          <div><span>Group Entities</span><strong id="entityCount">8</strong></div>
+          <div><span>行业</span><strong id="industry">新能源 · 储能设备</strong></div>
+          <div><span>RM / Client Service</span><strong id="rmInfo">张玮 / 李婷</strong></div>
+          <div><span>关系年限</span><strong>9.4 年</strong></div>
+        </div>
+      </section>
+
+      <div class="chapter-title"><span>01</span><div><small>OVERALL ASSESSMENT</small><h2>综合体检结论</h2></div></div>
+      <section class="health-hero">
+        <div class="score-panel">
+          <div class="score-ring" style="--score: 91"><div><strong id="healthScore">91</strong><span>/ 100</span></div></div>
+          <div class="score-copy">
+            <span class="status-pill green"><i></i><span id="healthStatus">整体健康</span></span>
+            <h2>关系价值稳健，存在明确的跨境增长机会</h2>
+            <p>定价设置与收入表现整体健康。近期跨境投资付款增长明显，建议优先跟进海外资金管理，同时提前管理第四季度分红带来的存款波动。</p>
+            <div class="score-meta"><span>同业排名 <b>前 12%</b></span><span>复核优先级 <b>P3</b></span><span>AI 置信度 <b>92%</b></span></div>
+          </div>
+        </div>
+        <div class="risk-summary">
+          <div class="summary-title"><span>检查结果分布</span><button class="text-button" data-target="aiExam">查看全部 8 项 →</button></div>
+          <div class="result-counts">
+            <div><span class="dot red"></span><strong>0</strong><small>Fail</small></div>
+            <div><span class="dot amber"></span><strong>2</strong><small>Warning</small></div>
+            <div><span class="dot green"></span><strong>6</strong><small>Pass</small></div>
+          </div>
+          <div class="priority-card"><span>最重要提醒</span><strong>预计 10 月存款余额下降</strong><p>历史上连续三年在 9—11 月发生股利支付。本年预计影响人民币余额约 ¥2,200万。</p></div>
+        </div>
+      </section>
+
+      <div class="chapter-title" id="productExam"><span>02</span><div><small>PRODUCT EXAMINATION</small><h2>产品定价与收益检查</h2></div></div>
+      <section class="section-card product-section">
+        <div class="section-head">
+          <div><span class="section-kicker">PRODUCT PERFORMANCE</span><h2>产品价格与收入表现</h2><p>比较当前价格、同类客户位置及最近12个月收入贡献</p></div>
+          <div class="segmented" role="group" aria-label="产品表现视图"><button class="active" data-view="pricing">按费率</button><button data-view="income">按收入</button></div>
+        </div>
+        <div class="product-table-head"><span>检查产品</span><span>当前价格</span><span id="metricHeading">费率位置</span><span>同类排名</span><span>最近12个月收入</span><span>检查结论</span></div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="legend"><span><i class="legend-mark premium"></i>对银行收益较好</span><span><i class="legend-mark middle"></i>同类平均水平</span><span><i class="legend-mark concession"></i>客户优惠较大</span></div>
+      </section>
+
+      <div class="chapter-title" id="aiExam"><span>03</span><div><small>AI STANDARD EXAMINATION</small><h2>AI 标准逐项检查</h2></div></div>
+      <section class="two-column">
+        <div class="section-card ai-checks">
+          <div class="section-head compact">
+            <div><span class="section-kicker">AI HEALTH CHECK</span><h2>AI 标准逐项检查</h2></div>
+            <div class="mini-filter"><button class="active" data-filter="all">全部</button><button data-filter="attention">需关注</button><button data-filter="pass">Pass</button></div>
+          </div>
+          <div id="ruleList" class="rule-list"></div>
+        </div>
+
+        <div class="right-stack">
+          <div class="section-card forecast-card" id="forecastExam">
+            <div class="section-head compact"><div><span class="section-kicker">FORECAST & EARLY WARNING</span><h2>存款预测与预警</h2></div><span class="status-pill amber"><i></i>需关注</span></div>
+            <div class="forecast-number"><div><span>未来30天预测余额</span><strong>¥8,460万</strong><small>较当前 <b>−18.7%</b></small></div><div class="confidence"><span>置信度</span><strong>78%</strong></div></div>
+            <svg class="forecast-chart" viewBox="0 0 520 180" role="img" aria-label="存款余额预测曲线">
+              <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24a99a" stop-opacity=".28"/><stop offset="1" stop-color="#24a99a" stop-opacity="0"/></linearGradient></defs>
+              <g class="grid-lines"><line x1="20" y1="30" x2="500" y2="30"/><line x1="20" y1="85" x2="500" y2="85"/><line x1="20" y1="140" x2="500" y2="140"/></g>
+              <path class="area" d="M20,80 C80,73 105,60 150,67 C205,75 235,48 290,58 C335,68 355,70 390,112 C430,145 465,126 500,132 L500,160 L20,160 Z"/>
+              <path class="line actual" d="M20,80 C80,73 105,60 150,67 C205,75 235,48 290,58 C335,68 350,70 372,90"/>
+              <path class="line projected" d="M372,90 C405,130 450,126 500,132"/>
+              <line class="event-line" x1="390" y1="20" x2="390" y2="155"/><circle cx="390" cy="112" r="5"/><text x="398" y="36">预计股利支付</text>
+              <text x="20" y="176">5月</text><text x="160" y="176">7月</text><text x="300" y="176">9月</text><text x="455" y="176">11月</text>
+            </svg>
+            <div class="forecast-reasons"><span>预测依据</span><div><b>①</b>连续三年第四季度支付股利</div><div><b>②</b>本年跨境资本性付款同比增长 42%</div><div><b>③</b>人民币活期余额波动正在放大</div></div>
+            <details class="model-details"><summary>预测模型如何工作？</summary><div class="model-flow"><span>历史余额与交易</span><i>→</i><span>季节性与事件识别</span><i>→</i><span>流入/流出预测</span><i>→</i><span>P10 / P50 / P90</span></div><p>采用“常规现金流预测 + 大额事件概率模型”。未来余额等于当前余额加预测流入、减预测流出；股利、税款和海外投资等低频事件单独预测发生概率和金额。</p></details>
+          </div>
+
+          <div class="section-card opportunity-card">
+            <div class="opportunity-icon">↗</div><div><span class="section-kicker">TOP OPPORTUNITY</span><h3>客户出海资金管理机会</h3><p>交易附言显示越南工厂建设及设备投资持续发生。预计未来6个月外币付款增长约28%。</p><button class="primary-button">查看机会证据</button></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="chapter-title" id="fundFlowChapter"><span>04</span><div><small>CASH BEHAVIOUR & FORECAST</small><h2>客户资金行为与预测</h2></div></div>
+
+      <section class="behaviour-summary section-card">
+        <div class="behaviour-score"><span>交易行为画像</span><strong>经营收款稳定<br/>付款季节性明显</strong><small>Pattern confidence 89%</small></div>
+        <div class="behaviour-narrative"><span class="section-kicker">AI BEHAVIOUR SUMMARY</span><p>该客户属于<strong>高频人民币收款、月末集中付款、跨境资本性支出增长</strong>型客户。资金通常在收款后3—5天内用于供应商结算；每年第四季度存在明显分红流出。最近六个月越南相关付款增长42%，同时约35%的同名划转流向工商银行用于资金归集。</p></div>
+        <div class="pattern-tags"><span>月末付款高峰</span><span>Q4 分红</span><span>FCY 增长</span><span>同名归集</span><span>越南投资</span></div>
+      </section>
+
+      <section class="section-card insight-lab">
+        <div class="section-head">
+          <div><span class="section-kicker">BEHAVIOUR INSIGHT LAB</span><h2>客户资金行为深度洞察</h2><p>从交易节奏、资金集中度、存款联动、跨境行为和机会风险五个维度解释客户</p></div>
+          <div class="insight-filters"><button class="active" data-insight-filter="all">全部 8</button><button data-insight-filter="pattern">行为 3</button><button data-insight-filter="risk">风险 2</button><button data-insight-filter="opportunity">机会 3</button></div>
+        </div>
+        <div class="insight-layout">
+          <div class="insight-grid" id="insightGrid">
+            <button class="insight-card active" data-insight="cycle" data-type="pattern"><span class="insight-index">01 · CASH CYCLE</span><b>收款后 3—5 天快速付款</b><p>经营资金停留时间较短，月均可沉淀余额约 ¥0.86亿。</p><small>置信度 93% · 1,286 笔证据</small></button>
+            <button class="insight-card" data-insight="monthend" data-type="pattern"><span class="insight-index">02 · SEASONALITY</span><b>月末付款高度集中</b><p>56% 的人民币付款发生在每月 25 日至月末。</p><small>置信度 96% · 连续 18 个月</small></button>
+            <button class="insight-card" data-insight="sameName" data-type="risk"><span class="insight-index">03 · CONCENTRATION</span><b>同名划转正在外流</b><p>近三个月流向工商银行的占比由 28% 升至 35%。</p><small>预警 · 涉及 ¥3.20亿</small></button>
+            <button class="insight-card" data-insight="fcy" data-type="opportunity"><span class="insight-index">04 · CROSS-BORDER</span><b>跨境资本性支出加速</b><p>越南工厂相关付款同比增长 42%，单笔金额同步放大。</p><small>机会 · 未来 6 个月 +28%</small></button>
+            <button class="insight-card" data-insight="deposit" data-type="risk"><span class="insight-index">05 · DEPOSIT LINKAGE</span><b>高利率未能阻止余额下降</b><p>下降由分红和设备付款驱动，并非单纯价格敏感。</p><small>预警 · 未来 30 天 −18.7%</small></button>
+            <button class="insight-card" data-insight="income" data-type="opportunity"><span class="insight-index">06 · WALLET SHARE</span><b>付款增长快于手续费收入</b><p>FCY 金额增长 42%，但单位收益下降 11%。</p><small>机会 · 建议复核 value list</small></button>
+            <button class="insight-card" data-insight="group" data-type="pattern"><span class="insight-index">07 · GROUP BEHAVIOUR</span><b>集团调拨具有季末特征</b><p>集团内部资金在季末集中流入，5—8 天后再次流出。</p><small>置信度 88% · 96 笔证据</small></button>
+            <button class="insight-card" data-insight="solution" data-type="opportunity"><span class="insight-index">08 · NEXT BEST ACTION</span><b>资金池 + 跨境方案机会</b><p>可将本行沉淀、同名归集和越南付款纳入一体化方案。</p><small>机会潜力 · 预计新增 TOI ¥38万</small></button>
+          </div>
+          <aside class="insight-detail" id="insightDetail">
+            <div class="insight-detail-head"><span>INSIGHT 01</span><b>资金周转周期</b><em>高置信度</em></div>
+            <h3>客户资金平均只在本行停留 4.2 天</h3>
+            <p>销售回款稳定，但付款执行速度快，说明客户更看重操作效率与集团资金调度，而不是单纯追求活期利率。</p>
+            <div class="evidence-bars"><div><span>当日转出</span><i style="--v:18%"></i><b>18%</b></div><div><span>1—3 天</span><i style="--v:31%"></i><b>31%</b></div><div><span>4—7 天</span><i style="--v:36%"></i><b>36%</b></div><div><span>7 天以上</span><i style="--v:15%"></i><b>15%</b></div></div>
+            <div class="insight-proof"><span>主要证据</span><p>1,286 笔国内销售回款与后续付款进行 FIFO 匹配；中位停留 3.8 天，过去 6 个月较去年缩短 0.9 天。</p></div>
+            <div class="insight-action"><span>专家建议</span><p>在月末前 5 个工作日提前联系客户，并用资金池自动归集与短期限存款产品延长资金停留。</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-card payment-forecast-card">
+        <div class="section-head">
+          <div><span class="section-kicker">RMB & FCY PAYMENT FORECAST</span><h2>人民币与外币付款量、金额预测</h2><p>实际值与预测值共用时间轴，同时识别笔数、金额和季节性 Pattern</p></div>
+          <div class="chart-controls"><div class="segmented behavior-metric"><button class="active" data-behavior-view="amount">付款金额</button><button data-behavior-view="count">付款笔数</button></div><div class="segmented behavior-period"><button data-months="1">1M</button><button data-months="3">3M</button><button class="active" data-months="6">6M</button></div></div>
+        </div>
+        <div class="forecast-kpis"><div><span>未来6个月 RMB 付款</span><strong id="rmbForecastValue">¥4.82亿</strong><small class="up">↑ 12.4%</small></div><div><span>未来6个月 FCY 付款</span><strong id="fcyForecastValue">¥1.36亿</strong><small class="up">↑ 28.1%</small></div><div><span>预测付款笔数</span><strong id="countForecastValue">1,284 笔</strong><small>RMB 1,086 · FCY 198</small></div><div><span>主要 Pattern</span><strong>月末 + 季末</strong><small>25日至月末最集中</small></div></div>
+        <div class="payment-chart-wrap">
+          <div class="y-label">付款金额（百万元）</div>
+          <svg class="payment-chart" viewBox="0 0 1040 330" role="img" aria-label="人民币和外币付款预测">
+            <g class="chart-grid"><line x1="65" y1="45" x2="1010" y2="45"/><line x1="65" y1="105" x2="1010" y2="105"/><line x1="65" y1="165" x2="1010" y2="165"/><line x1="65" y1="225" x2="1010" y2="225"/><line x1="65" y1="285" x2="1010" y2="285"/></g>
+            <g class="chart-axis"><text x="28" y="49">100</text><text x="35" y="109">75</text><text x="35" y="169">50</text><text x="35" y="229">25</text><text x="43" y="289">0</text><text x="70" y="315">1月</text><text x="230" y="315">3月</text><text x="390" y="315">5月</text><text x="550" y="315">7月</text><text x="710" y="315">9月</text><text x="880" y="315">11月</text></g>
+            <rect class="forecast-zone" x="560" y="30" width="450" height="260"/><line class="forecast-divider" x1="560" y1="28" x2="560" y2="292"/><text class="forecast-label" x="574" y="49">FORECAST</text>
+            <g class="amount-layer"><path class="series rmb actual-series" d="M70,176 C135,160 190,185 245,149 S350,132 410,153 S505,112 560,128"/><path class="series rmb forecast-series" d="M560,128 C625,118 675,140 730,103 S825,116 880,82 S955,105 1000,90"/><path class="series fcy actual-series" d="M70,246 C145,234 195,242 250,224 S360,215 410,204 S500,198 560,184"/><path class="series fcy forecast-series" d="M560,184 C630,172 680,188 735,157 S825,155 880,132 S955,142 1000,118"/></g>
+            <g class="count-layer hidden"><path class="series rmb actual-series" d="M70,195 C135,182 190,196 245,175 S350,160 410,171 S505,149 560,157"/><path class="series rmb forecast-series" d="M560,157 C625,148 675,159 730,139 S825,145 880,126 S955,133 1000,121"/><path class="series fcy actual-series" d="M70,264 C145,255 195,258 250,249 S360,238 410,231 S500,222 560,214"/><path class="series fcy forecast-series" d="M560,214 C630,208 680,212 735,198 S825,194 880,182 S955,180 1000,169"/></g>
+            <g class="event-marker"><line x1="840" y1="30" x2="840" y2="290"/><circle cx="840" cy="110" r="5"/><text x="850" y="64">季末设备付款</text></g>
+          </svg>
+          <div class="chart-legend"><span><i class="line-rmb"></i>RMB 付款</span><span><i class="line-fcy"></i>FCY 付款</span><span><i class="line-forecast"></i>预测区间</span></div>
+        </div>
+        <div class="pattern-findings"><div><span>01</span><p><b>月末集中付款</b>56%的人民币付款发生在每月25日至月末。</p></div><div><span>02</span><p><b>外币付款加速</b>金额增速明显高于笔数增速，单笔金额正在变大。</p></div><div><span>03</span><p><b>资本性支出 Pattern</b>每季度首月出现海外设备与工程付款。</p></div></div>
+      </section>
+
+      <section class="analysis-grid">
+        <div class="section-card same-name-card">
+          <div class="section-head compact"><div><span class="section-kicker">SAME-NAME TRANSFER PATTERN</span><h2>同名划转流向分析</h2><p>按目的银行、金额、占比及交易附言归类</p></div><span class="total-badge">总额 ¥9.14亿</span></div>
+          <div class="bank-flow">
+            <div class="flow-origin"><span>本行客户资金</span><strong>¥9.14亿</strong><small>同名划转 · 382笔</small></div>
+            <div class="flow-lines" aria-hidden="true"><i style="--y:15%;--w:9"></i><i style="--y:37%;--w:7"></i><i style="--y:59%;--w:5"></i><i style="--y:80%;--w:3"></i></div>
+            <div class="bank-destinations">
+              <button class="bank-node" data-bank="工商银行" data-purpose="集团资金归集" data-amount="¥3.20亿 · 35%"><b>工商银行</b><span>¥3.20亿 · 35%</span><small>资金归集</small></button>
+              <button class="bank-node" data-bank="中国银行" data-purpose="外币付款准备" data-amount="¥2.19亿 · 24%"><b>中国银行</b><span>¥2.19亿 · 24%</span><small>外币付款准备</small></button>
+              <button class="bank-node" data-bank="招商银行" data-purpose="供应商结算" data-amount="¥1.65亿 · 18%"><b>招商银行</b><span>¥1.65亿 · 18%</span><small>供应商结算</small></button>
+              <button class="bank-node" data-bank="汇丰香港" data-purpose="跨境资金安排" data-amount="¥1.10亿 · 12%"><b>汇丰香港</b><span>¥1.10亿 · 12%</span><small>跨境资金安排</small></button>
+            </div>
+          </div>
+          <div class="selected-bank-detail" id="selectedBankDetail"><span>主要结论</span><p><b>工商银行</b>是最大同名划转目的地，主要用于集团资金归集；过去三个月占比由28%升至35%。</p></div>
+        </div>
+
+        <div class="section-card narrative-card">
+          <div class="section-head compact"><div><span class="section-kicker">TRANSACTION NARRATIVE</span><h2>交易附言词频与金额</h2><p>词语大小代表出现频率，颜色深浅代表涉及金额</p></div><button class="secondary-button" id="toggleWordView">切换排名表</button></div>
+          <div class="word-cloud" id="wordCloud"><button style="--s:30;--c:#0e746d">资金归集</button><button style="--s:24;--c:#168c83">供应商货款</button><button style="--s:22;--c:#1c8fa0">越南工厂</button><button style="--s:19;--c:#557999">设备采购</button><button style="--s:18;--c:#9b6f2b">年度分红</button><button style="--s:16;--c:#477b75">出口回款</button><button style="--s:15;--c:#6d7c8d">税款</button><button style="--s:14;--c:#71869a">工程进度款</button><button style="--s:13;--c:#8a7695">集团内部划转</button><button style="--s:12;--c:#6e8a62">工资</button></div>
+          <div class="word-ranking hidden" id="wordRanking"><div><b>资金归集</b><span>126次</span><strong>¥3.20亿</strong></div><div><b>供应商货款</b><span>326次</span><strong>¥2.70亿</strong></div><div><b>越南工厂</b><span>28次</span><strong>¥1.18亿</strong></div><div><b>年度分红</b><span>18次</span><strong>¥0.86亿</strong></div><div><b>设备采购</b><span>39次</span><strong>¥0.48亿</strong></div></div>
+          <div class="narrative-insight"><span>AI 解释</span><p id="wordInsight">“资金归集”出现频率最高且金额最大，与同名划转至工商银行的增长趋势一致。</p></div>
+        </div>
+      </section>
+
+      <section class="section-card full-flow-card">
+        <div class="section-head"><div><span class="section-kicker">END-TO-END MONEY FLOW SIMULATION</span><h2>客户总体资金流向模拟</h2><p>从资金来源、银行内行为到最终资金用途，点击任意节点查看解释</p></div><div class="flow-period"><button class="active">最近12个月</button><button>最近3个月</button></div></div>
+        <div class="money-flow-map">
+          <svg class="flow-connectors" viewBox="0 0 1200 410" preserveAspectRatio="none" aria-hidden="true"><path d="M190,55 C280,55 285,150 390,150"/><path d="M190,140 C285,140 285,180 390,180"/><path d="M190,225 C285,225 290,210 390,210"/><path d="M190,310 C285,310 290,240 390,240"/><path d="M580,150 C690,150 680,55 790,55"/><path d="M580,175 C680,175 690,130 790,130"/><path d="M580,200 C680,200 690,205 790,205"/><path d="M580,225 C680,225 690,280 790,280"/><path d="M580,250 C680,250 690,355 790,355"/></svg>
+          <div class="flow-column sources"><span class="flow-column-title">资金来源 · INFLOW</span><button class="flow-node" data-node="domestic" data-flow="国内销售回款 ¥7.8亿，占全部流入52%"><b>国内客户</b><strong>¥7.80亿</strong><small>52% · 1,286笔 · 可下钻 ›</small></button><button class="flow-node" data-node="overseas" data-flow="出口回款 ¥3.4亿，主要来自欧洲及东南亚"><b>海外客户</b><strong>¥3.40亿</strong><small>23% · 218笔 · 可下钻 ›</small></button><button class="flow-node" data-node="group" data-flow="集团内部调拨 ¥2.1亿，具有季末特征"><b>集团公司</b><strong>¥2.10亿</strong><small>14% · 96笔 · 可下钻 ›</small></button><button class="flow-node" data-node="otherIn" data-flow="其他流入包括退税、利息与融资款"><b>其他流入</b><strong>¥1.65亿</strong><small>11% · 74笔 · 可下钻 ›</small></button></div>
+          <div class="flow-column bank-hub"><span class="flow-column-title">本行 · BANK ACTIVITY</span><button class="flow-hub" data-flow="客户资金进入本行后，主要用于活期沉淀、外汇兑换和付款结算"><span>客户资金中心</span><strong>¥14.95亿</strong><small>1,674笔流入</small></button><div class="bank-actions"><span>活期沉淀 34%</span><span>外汇兑换 19%</span><span>资金池归集 17%</span><span>VA / Omni 12%</span><span>其他 18%</span></div></div>
+          <div class="flow-column destinations"><span class="flow-column-title">资金用途 · OUTFLOW</span><button class="flow-node" data-node="supplier" data-flow="供应商结算是最大资金用途，集中在每月25日至月末"><b>供应商</b><strong>¥6.20亿</strong><small>45% · 986笔 · 可下钻 ›</small></button><button class="flow-node" data-node="sameBank" data-flow="同名划转至其他银行 ¥3.15亿，工商银行占比最高"><b>其他银行同名账户</b><strong>¥3.15亿</strong><small>23% · 382笔 · 可下钻 ›</small></button><button class="flow-node" data-node="investment" data-flow="越南工厂及海外设备投资持续增长"><b>海外投资项目</b><strong>¥1.75亿</strong><small>13% · 68笔 · 可下钻 ›</small></button><button class="flow-node" data-node="dividend" data-flow="股利和分红具有明显的第四季度季节性"><b>股东 / 分红</b><strong>¥1.43亿</strong><small>10% · 18笔 · 可下钻 ›</small></button><button class="flow-node" data-node="tax" data-flow="税款、工资及其他经营性支出"><b>税款及其他</b><strong>¥1.27亿</strong><small>9% · 220笔 · 可下钻 ›</small></button></div>
+        </div>
+        <div class="flow-detail" id="flowDetail"><span>点击图中节点查看资金行为解释</span><p>当前展示最近12个月所有主要资金流向。</p></div>
+        <div class="flow-explorer" id="flowExplorer">
+          <div class="explorer-head"><div><span>DRILL-DOWN EXPLORER</span><div class="explorer-breadcrumb" id="flowBreadcrumb"><b>总体资金流</b><i>›</i><strong>选择任意节点继续探索</strong></div></div><button id="closeExplorer" aria-label="关闭下钻面板">×</button></div>
+          <div class="explorer-empty" id="explorerEmpty"><b>点击上方“国内客户”等节点</b><p>可以继续查看具体交易对手、金额占比、交易趋势、附言以及单笔交易证据。</p></div>
+          <div class="explorer-body hidden" id="explorerBody">
+            <div class="counterparty-list"><div class="list-head"><span>具体交易对手</span><small>按金额排序</small></div><div id="counterpartyList"></div></div>
+            <div class="counterparty-detail" id="counterpartyDetail"></div>
+          </div>
+        </div>
+        <div class="balance-reconciliation"><div><span>期初余额</span><strong>¥1.02亿</strong></div><i>+</i><div><span>总流入</span><strong>¥14.95亿</strong></div><i>−</i><div><span>总流出</span><strong>¥13.80亿</strong></div><i>=</i><div class="closing"><span>期末余额</span><strong>¥2.17亿</strong></div><b class="recon-pass">✓ 勾稽通过</b></div>
+      </section>
+
+      <div class="chapter-title" id="expertView"><span>05</span><div><small>EXPERT CONCLUSION</small><h2>专家结论与行动处方</h2></div></div>
+      <section class="section-card expert-section">
+        <div class="expert-avatar">AI</div>
+        <div class="expert-copy"><span class="section-kicker">EXPERT VIEW</span><h2>专家意见与下一步行动</h2><p>该客户目前不需要全面调整价格。建议保留人民币及 VA 价格，优先复核外币付款的优惠幅度，并在预计分红付款前与客户确认资金计划。结合其海外工厂投入，应由 RM 在两周内组织跨境资金管理讨论。</p></div>
+        <div class="actions"><div><span>01</span><p><b>提前管理余额波动</b><small>在预计分红日前完成资金计划沟通</small></p></div><div><span>02</span><p><b>复核 FCY 优惠</b><small>结合增长后的交易量重新测算边际收益</small></p></div><div><span>03</span><p><b>发起出海方案讨论</b><small>覆盖付款、外汇与境外资金管理</small></p></div></div>
+      </section>
+      <footer class="report-footer"><div><span>报告生成</span><strong>ValuePilot AI Pricing Examiner</strong></div><div><span>复核状态</span><strong>Mock Review Completed</strong></div><div class="signature"><span>专家签章</span><b>ValuePilot</b></div></footer>
+    </main>
+  </div>
+
+  <dialog id="evidenceDialog">
+    <button class="dialog-close" aria-label="关闭">×</button>
+    <span class="section-kicker">EVIDENCE TRACE</span>
+    <h2 id="dialogTitle">为什么会得出这个结论？</h2>
+    <p id="dialogSummary" class="dialog-summary"></p>
+    <div class="evidence-timeline" id="evidenceTimeline"></div>
+    <div class="dialog-note"><b>AI 判断原则</b><p>结论由客户自身历史、同类客户比较和可追溯的交易证据共同支持；单一指标不会直接被定义为风险。</p></div>
+  </dialog>
+  <dialog id="transactionDialog" class="transaction-dialog">
+    <button class="transaction-close" aria-label="关闭">×</button>
+    <span class="section-kicker">TRANSACTION EVIDENCE</span>
+    <h2 id="transactionTitle">交易流水证据</h2>
+    <div class="transaction-document" id="transactionDocument"></div>
+    <div class="dialog-note"><b>证据用途</b><p>该笔交易可用于验证资金来源、交易对手、交易附言以及后续资金去向；本页面均为演示 Mock Data。</p></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+const products=[
+ {icon:"¥",name:"人民币收付款",code:"CNABCD01",status:"active",price:72,income:128,rank:18,nfi:"¥128万"},
+ {icon:"$",name:"外币收付款",code:"E2",status:"active",price:43,income:86,rank:29,nfi:"¥86万"},
+ {icon:"O",name:"Omni",code:"OMNI_STD",status:"active",price:58,income:12,rank:46,nfi:"¥12万"},
+ {icon:"V",name:"Virtual Account",code:"VA_ENHANCED",status:"active",price:66,income:24,rank:21,nfi:"¥24万"},
+ {icon:"C",name:"资金池",code:"CASH_POOL_DOMESTIC",status:"active",price:61,income:31,rank:17,nfi:"¥31万"},
+ {icon:"D",name:"存款",code:"DEP_UP20",status:"active",price:84,income:246,rank:9,nfi:"¥246万"}
+];
+const rules=[
+ {state:"pass",symbol:"✓",title:"价格代码与 Master 一致",detail:"全部 6 个产品均可匹配到有效 value list",tag:"定价治理",evidence:["6个产品的 value list 已匹配 Pricing Value List Master","产品描述、价格类型和SUC均可追溯","未发现无法解释的代码"]},
+ {state:"pass",symbol:"✓",title:"价格审批证据完整",detail:"Approval reference 与 justification 均已保存",tag:"审批证据",evidence:["当前价格均存在 approval reference","审批理由覆盖客户贡献、业务量和集团关系","5项产品存在可打开的源文件引用"]},
+ {state:"warning",symbol:"!",title:"外币优惠与收入贡献不完全匹配",detail:"费率位于优惠前57%，收入仅位于前29%",tag:"收益质量",evidence:["FCY 当前 value list 为 E2","最近12个月外币NFI为86万元","外币金额增长42%，但单位收益下降11%"]},
+ {state:"pass",symbol:"✓",title:"手续费未低于 SUC",detail:"人民币与外币逐笔单位经济性为正",tag:"收益质量",evidence:["人民币付款SUC为0.9元/笔","外币付款与收款SUC分别为25元、20元","未发现 fee_amount 低于对应SUC的交易"]},
+ {state:"warning",symbol:"!",title:"第四季度存款下降风险",detail:"预测未来30天余额下降18.7%",tag:"预测预警",evidence:["过去三年均在9至11月发生股利支付","本年预计股利付款约2,200万元","当前人民币活期余额波动率较去年上升"]},
+ {state:"pass",symbol:"✓",title:"TOI 勾稽关系通过",detail:"所有月份均满足 TOI = NFI + NII",tag:"数据质量",evidence:["五年60个月TOI公式校验通过","产品NFI与交易汇总一致","NII与平均余额及利差口径一致"]},
+ {state:"pass",symbol:"✓",title:"客户经营表现稳健",detail:"外部收入和利润保持正增长",tag:"外部信息",evidence:["2025年营业收入同比增长23.8%","经营现金流为正","外部信用等级A，整体风险Low"]},
+ {state:"pass",symbol:"✓",title:"识别出海业务机会",detail:"海外工厂与设备投资交易连续增长",tag:"机会",evidence:["交易附言出现海外工厂建设及设备投资","2025至2026年跨境资本性付款持续发生","外部企业画像显示跨境经营标志为Yes"]}
+];
+const customerData={
+ voyage:{name:"上海远航新能源设备有限公司",id:"CUST000001",group:"远航科技集团",entities:"8",industry:"新能源 · 储能设备",rm:"张玮 / 李婷",score:91,status:"整体健康"},
+ cloud:{name:"深圳云帆智能科技有限公司",id:"CUST000002",group:"云帆科技集团",entities:"5",industry:"信息技术 · 企业软件",rm:"王晨 / 刘悦",score:82,status:"需重点复核"},
+ chip:{name:"苏州恒芯半导体有限公司",id:"CUST000003",group:"恒芯电子集团",entities:"6",industry:"半导体 · 芯片制造",rm:"李嘉 / 高洁",score:89,status:"整体稳健"}
+};
+let productView="pricing";
+const productGrid=document.querySelector("#productGrid");
+function renderProducts(){
+  document.querySelector("#metricHeading").textContent=productView==="pricing"?"费率位置":"收入贡献";
+  productGrid.innerHTML=products.map(p=>{const value=productView==="pricing"?`前 ${100-p.price}%`:p.nfi;const width=productView==="pricing"?p.price:Math.min(100,p.income/2.5);const conclusion=p.price<48?"建议复核":"正常";return `<article class="product-card"><div class="product-identity"><span class="product-icon">${p.icon}</span><div><h3>${p.name}</h3><div class="product-code">${p.code}</div></div></div><span class="product-status ${p.status}">${p.status}</span><div><div class="product-value">${value}</div><div class="bar"><i style="width:${width}%"></i></div></div><div class="product-sub">前 ${p.rank}%</div><div class="product-foot"><b>${p.nfi}</b></div><div class="exam-result">${conclusion}</div></article>`}).join("");
+}
+renderProducts();
+document.querySelectorAll(".segmented button[data-view]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".segmented button[data-view]").forEach(x=>x.classList.remove("active"));b.classList.add("active");productView=b.dataset.view;renderProducts();}));
+const ruleList=document.querySelector("#ruleList");
+function renderRules(filter="all"){ruleList.innerHTML=rules.filter(r=>filter==="all"||(filter==="pass"?r.state==="pass":r.state!=="pass")).map((r,i)=>`<article class="rule-item" data-index="${rules.indexOf(r)}"><span class="rule-state ${r.state}">${r.symbol}</span><div class="rule-copy"><strong>${r.title}</strong><span>${r.detail}</span></div><span class="rule-tag">${r.tag}</span><span class="rule-arrow">›</span></article>`).join("");document.querySelectorAll(".rule-item").forEach(el=>el.addEventListener("click",()=>openEvidence(rules[Number(el.dataset.index)])));}
+renderRules();
+document.querySelectorAll(".mini-filter button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".mini-filter button").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderRules(b.dataset.filter);}));
+const dialog=document.querySelector("#evidenceDialog");
+function openEvidence(rule){document.querySelector("#dialogTitle").textContent=rule.title;document.querySelector("#dialogSummary").textContent=rule.detail+"。以下是支持该结论的主要证据链。";document.querySelector("#evidenceTimeline").innerHTML=rule.evidence.map((e,i)=>`<div class="evidence-step"><span>EVIDENCE 0${i+1}</span><strong>${["内部定价与审批数据","交易或余额行为","外部数据与同类比较"][i]}</strong><p>${e}</p></div>`).join("");dialog.showModal();}
+document.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+document.querySelector("#customerSelect").addEventListener("change",e=>{const c=customerData[e.target.value];document.querySelector("#customerName").textContent=c.name;document.querySelector("#customerId").textContent=c.id;document.querySelector("#groupName").textContent=c.group;document.querySelector("#entityCount").textContent=c.entities;document.querySelector("#industry").textContent=c.industry;document.querySelector("#rmInfo").textContent=c.rm;document.querySelector("#healthScore").textContent=c.score;document.querySelector("#healthStatus").textContent=c.status;document.querySelector(".score-ring").style.setProperty("--score",c.score);document.querySelector(".company-avatar").textContent=c.name.slice(2,3);});
+document.querySelector(".primary-button").addEventListener("click",()=>openEvidence(rules[7]));
+
+const toast=document.querySelector("#toast");
+let toastTimer;
+function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400);}
+
+function scrollToSection(id){const target=document.getElementById(id);if(!target)return;target.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item.dataset.target===id));}
+document.querySelectorAll("[data-target]").forEach(button=>button.addEventListener("click",()=>scrollToSection(button.dataset.target)));
+document.querySelector("#rerunButton").addEventListener("click",()=>{const button=document.querySelector("#rerunButton");button.disabled=true;button.textContent="AI 分析中…";showToast("正在重新检查 53 项体检规则…");setTimeout(()=>{button.disabled=false;button.textContent="重新分析";showToast("分析完成：发现 2 项需要关注的问题");},1100);});
+document.querySelector("#printButton").addEventListener("click",()=>{showToast("正在打开打印预览，可选择另存为 PDF");setTimeout(()=>window.print(),220);});
+
+// RMB / FCY payment forecast controls
+const forecastByPeriod={
+  1:{rmb:"¥0.82亿",fcy:"¥0.21亿",count:"216 笔",split:"RMB 182 · FCY 34"},
+  3:{rmb:"¥2.31亿",fcy:"¥0.62亿",count:"648 笔",split:"RMB 548 · FCY 100"},
+  6:{rmb:"¥4.82亿",fcy:"¥1.36亿",count:"1,284 笔",split:"RMB 1,086 · FCY 198"}
+};
+document.querySelectorAll("[data-behavior-view]").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll("[data-behavior-view]").forEach(x=>x.classList.remove("active"));
+  button.classList.add("active");
+  const showCount=button.dataset.behaviorView==="count";
+  document.querySelector(".amount-layer").classList.toggle("hidden",showCount);
+  document.querySelector(".count-layer").classList.toggle("hidden",!showCount);
+  document.querySelector(".payment-chart-wrap .y-label").textContent=showCount?"付款笔数（笔）":"付款金额（百万元）";
+  showToast(showCount?"已切换至付款笔数预测":"已切换至付款金额预测");
+}));
+document.querySelectorAll("[data-months]").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll("[data-months]").forEach(x=>x.classList.remove("active"));
+  button.classList.add("active");
+  const months=button.dataset.months;
+  const values=forecastByPeriod[months];
+  document.querySelector("#rmbForecastValue").textContent=values.rmb;
+  document.querySelector("#fcyForecastValue").textContent=values.fcy;
+  document.querySelector("#countForecastValue").textContent=values.count;
+  document.querySelector("#countForecastValue").nextElementSibling.textContent=values.split;
+  document.querySelectorAll(".forecast-kpis>div:nth-child(-n+2)>span").forEach((label,index)=>label.textContent=`未来${months}个月 ${index===0?"RMB":"FCY"} 付款`);
+  showToast(`预测区间已更新为未来 ${months} 个月`);
+}));
+
+// Same-name transfer drill-down
+document.querySelectorAll(".bank-node").forEach(node=>node.addEventListener("click",()=>{
+  document.querySelectorAll(".bank-node").forEach(x=>x.classList.remove("active"));
+  node.classList.add("active");
+  document.querySelector("#selectedBankDetail").innerHTML=`<span>所选银行</span><p><b>${node.dataset.bank}</b>：${node.dataset.amount}，主要用途为${node.dataset.purpose}。点击交易明细后可继续下钻到日期、交易对手和附言原文。</p>`;
+}));
+
+// Narrative word-frequency views
+const wordExplanations={
+  "资金归集":"同名划转附言中出现126次，涉及约3.20亿元，并与工商银行流向占比上升相互印证。",
+  "供应商货款":"经营性付款中出现326次，约56%集中在每月25日至月末。",
+  "越南工厂":"近六个月出现28次，涉及1.18亿元，指向持续增长的海外建厂活动。",
+  "设备采购":"资本性付款出现39次，与季度首月付款高峰高度重合。",
+  "年度分红":"历史上主要出现在9至11月，是存款余额阶段性下降的重要解释变量。",
+  "出口回款":"主要来自欧洲和东南亚，是外币资金流入的稳定来源。",
+  "税款":"具有月度及季度申报周期，可用于解释固定日期的大额流出。",
+  "工程进度款":"金额随项目里程碑波动，适合纳入事件型现金流预测。",
+  "集团内部划转":"显示集团资金调拨需求，可能带来资金池和跨实体可视化机会。",
+  "工资":"金额稳定、周期明确，是基础现金流预测中的高置信度项目。"
+};
+document.querySelector("#toggleWordView").addEventListener("click",event=>{
+  const cloud=document.querySelector("#wordCloud");
+  const ranking=document.querySelector("#wordRanking");
+  const showRanking=ranking.classList.contains("hidden");
+  cloud.classList.toggle("hidden",showRanking);
+  ranking.classList.toggle("hidden",!showRanking);
+  event.currentTarget.textContent=showRanking?"切换词频图":"切换排名表";
+});
+document.querySelectorAll("#wordCloud button").forEach(word=>word.addEventListener("click",()=>{
+  document.querySelectorAll("#wordCloud button").forEach(x=>x.classList.remove("active"));
+  word.classList.add("active");
+  document.querySelector("#wordInsight").textContent=wordExplanations[word.textContent];
+}));
+
+// Behaviour Insight Lab
+const insightContent={
+  cycle:{no:"01",label:"资金周转周期",title:"客户资金平均只在本行停留 4.2 天",summary:"销售回款稳定，但付款执行速度快，说明客户更看重操作效率与集团资金调度，而不是单纯追求活期利率。",bars:[["当日转出",18],["1—3 天",31],["4—7 天",36],["7 天以上",15]],proof:"1,286 笔国内销售回款与后续付款进行 FIFO 匹配；中位停留 3.8 天，过去 6 个月较去年缩短 0.9 天。",action:"在月末前 5 个工作日提前联系客户，并用资金池自动归集与短期限存款产品延长资金停留。",level:"高置信度"},
+  monthend:{no:"02",label:"月末季节性",title:"超过一半的人民币付款集中在月末 6 天",summary:"付款时间并非随机，而是与供应商账期和集团结算日高度相关，能够形成稳定的短期预测信号。",bars:[["1—10 日",14],["11—20 日",19],["21—24 日",11],["25—月末",56]],proof:"连续 18 个月均观察到月末高峰；月末日均金额是月中的 2.7 倍，主要附言为供应商货款与工程进度款。",action:"在每月 20 日前预估付款缺口，主动安排流动性与批量付款方案。",level:"置信度 96%"},
+  sameName:{no:"03",label:"资金外流集中度",title:"同名划转向工商银行集中且仍在上升",summary:"这部分资金并未直接用于经营付款，而是转入客户在其他银行的同名账户，可能代表主结算行份额流失。",bars:[["工商银行",35],["中国银行",24],["招商银行",18],["其他银行",23]],proof:"过去三个月同名划转共 ¥2.56亿，其中工商银行占比由 28% 升至 35%；附言以“资金归集”为主。",action:"RM 应确认客户集团资金中心所在银行，并提出跨行资金可视化或本行资金池迁移方案。",level:"中高风险"},
+  fcy:{no:"04",label:"跨境投资行为",title:"越南建厂推动外币付款进入加速期",summary:"外币付款不仅笔数增加，单笔金额也显著变大，符合海外工厂从建设期进入设备采购期的资金行为。",bars:[["设备采购",38],["工程款",27],["服务费",16],["其他",19]],proof:"近六个月越南相关付款 28 笔、¥1.18亿，同比增 42%；预测未来六个月 FCY 付款约 ¥1.36亿。",action:"提供汇率风险管理、跨境付款、境外现金管理与资本金安排的一体化方案。",level:"高潜机会"},
+  deposit:{no:"05",label:"存款下降解释",title:"余额下降主要由事件驱动，并非利率不足",summary:"客户已经获得较高存款利率，但分红与设备款属于刚性用途，提高利率无法完全留住这部分资金。",bars:[["分红",37],["设备付款",32],["同名划转",21],["日常经营",10]],proof:"过去三年均在 9—11 月出现分红付款；今年预计分红 ¥2,200万，同时设备付款预计增加 ¥1,480万。",action:"将利率谈判转为事件前资金计划沟通，提前准备短期留存产品和付款后资金回流方案。",level:"需关注"},
+  income:{no:"06",label:"收入弹性",title:"交易量增长没有等比例转化为手续费收入",summary:"FCY 金额增长 42%，NFI 仅增长 18%，显示优惠价格或交易结构正在稀释单位收益。",bars:[["付款金额",42],["付款笔数",29],["NFI",18],["单位收益",-11]],proof:"大额设备付款使用 E2 优惠 value list，平均单笔手续费率较同类客户低 17%。",action:"不宜简单提价；应以预测增长后的承诺交易量换取分层价格，并增加高价值跨境服务。",level:"收益机会"},
+  group:{no:"07",label:"集团资金调拨",title:"季末集团流入会在 5—8 天后再次流出",summary:"集团内部流入属于短期调拨，不应被误判为长期稳定存款，但可以用于准确预测季末流动性。",bars:[["Q1",18],["Q2",24],["Q3",31],["Q4",27]],proof:"96 笔集团内部调拨共 ¥2.10亿；79% 发生在季末前后 7 个工作日，中位留存 6.1 天。",action:"将集团实体纳入统一视图，用自动归集和跨实体流动性预测提升本行可见份额。",level:"置信度 88%"},
+  solution:{no:"08",label:"下一最佳行动",title:"资金池与跨境方案可形成约 ¥38万新增 TOI",summary:"机会来自减少同名外流、延长活期沉淀、承接越南付款与外汇兑换，而不是单一产品销售。",bars:[["资金池",29],["跨境付款",31],["外汇",24],["存款留存",16]],proof:"基于可迁移同名划转的 15%、新增 FCY 付款的 30% 以及平均余额提升 ¥1,200万进行保守估算。",action:"由 RM、GPS 产品与跨境团队联合进行一次客户资金路径回放，并形成分阶段方案。",level:"预计新增 TOI"}
+};
+function renderInsight(key){
+  const item=insightContent[key];
+  const bars=item.bars.map(([label,value])=>`<div><span>${label}</span><i style="--v:${Math.max(3,Math.abs(value))}%"></i><b>${value}%</b></div>`).join("");
+  document.querySelector("#insightDetail").innerHTML=`<div class="insight-detail-head"><span>INSIGHT ${item.no}</span><b>${item.label}</b><em>${item.level}</em></div><h3>${item.title}</h3><p>${item.summary}</p><div class="evidence-bars">${bars}</div><div class="insight-proof"><span>主要证据</span><p>${item.proof}</p></div><div class="insight-action"><span>专家建议</span><p>${item.action}</p></div>`;
+}
+document.querySelectorAll(".insight-card").forEach(card=>card.addEventListener("click",()=>{
+  document.querySelectorAll(".insight-card").forEach(x=>x.classList.remove("active"));
+  card.classList.add("active");
+  renderInsight(card.dataset.insight);
+}));
+document.querySelectorAll("[data-insight-filter]").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll("[data-insight-filter]").forEach(x=>x.classList.remove("active"));
+  button.classList.add("active");
+  document.querySelectorAll(".insight-card").forEach(card=>card.classList.toggle("hidden",button.dataset.insightFilter!=="all"&&card.dataset.type!==button.dataset.insightFilter));
+}));
+
+// End-to-end money-flow simulation
+const flowGroups={
+  domestic:{title:"国内客户",total:"¥7.80亿",items:[
+    {id:"CP000184",name:"华东储能系统股份有限公司",amount:"¥1.62亿",share:"20.8%",txns:"214笔",purpose:"储能系统销售回款",trend:"↑ 18%",keywords:"货款 · 储能柜 · 项目回款",samples:[["2026-10-28","¥1,280万","储能系统项目三期货款"],["2026-10-16","¥860万","电池柜采购合同回款"],["2026-09-29","¥1,050万","项目进度回款"]]},
+    {id:"CP000327",name:"江苏绿能电力科技有限公司",amount:"¥1.28亿",share:"16.4%",txns:"186笔",purpose:"电力设备销售回款",trend:"↑ 9%",keywords:"设备款 · 项目款 · EPC",samples:[["2026-10-25","¥920万","新能源电站设备款"],["2026-10-11","¥640万","EPC 项目进度款"],["2026-09-26","¥780万","电力设备采购款"]]},
+    {id:"CP000512",name:"浙江远景新能源有限公司",amount:"¥0.96亿",share:"12.3%",txns:"143笔",purpose:"长期框架协议回款",trend:"↓ 3%",keywords:"框架采购 · 组件 · 季度结算",samples:[["2026-10-30","¥510万","季度框架采购结算"],["2026-10-18","¥420万","储能组件采购款"],["2026-09-30","¥560万","三季度结算"]]},
+    {id:"CP000691",name:"上海临港能源投资有限公司",amount:"¥0.74亿",share:"9.5%",txns:"89笔",purpose:"园区能源项目回款",trend:"↑ 31%",keywords:"临港项目 · 工程进度 · 设备",samples:[["2026-10-27","¥880万","临港项目设备二期"],["2026-10-09","¥360万","园区能源工程进度款"],["2026-09-22","¥470万","储能设备采购款"]]},
+    {id:"CP009999",name:"其他 126 家国内客户",amount:"¥3.20亿",share:"41.0%",txns:"654笔",purpose:"分散经营销售回款",trend:"↑ 6%",keywords:"货款 · 合同款 · 设备款",samples:[["2026-10-31","¥286万","销售合同回款"],["2026-10-30","¥194万","设备采购货款"],["2026-10-29","¥162万","项目进度款"]]}
+  ]},
+  overseas:{title:"海外客户",total:"¥3.40亿",items:[{id:"OS001",name:"GreenVolt GmbH · 德国",amount:"¥0.92亿",share:"27.1%",txns:"48笔",purpose:"欧洲储能设备出口回款",trend:"↑ 22%",keywords:"EXPORT · ENERGY STORAGE · EUR",samples:[["2026-10-22","EUR 420万","ENERGY STORAGE SYSTEM"],["2026-09-18","EUR 310万","EXPORT PAYMENT"],["2026-08-26","EUR 280万","BATTERY CABINET"]]},{id:"OS002",name:"SolarGrid Pte. Ltd. · 新加坡",amount:"¥0.71亿",share:"20.9%",txns:"39笔",purpose:"东南亚项目回款",trend:"↑ 35%",keywords:"PROJECT · VIETNAM · USD",samples:[["2026-10-19","USD 390万","VIETNAM PROJECT"],["2026-09-21","USD 260万","PROJECT MILESTONE"],["2026-08-14","USD 210万","EQUIPMENT PAYMENT"]]},{id:"OS999",name:"其他 34 家海外客户",amount:"¥1.77亿",share:"52.0%",txns:"131笔",purpose:"出口销售回款",trend:"↑ 11%",keywords:"EXPORT · INVOICE · GOODS",samples:[["2026-10-29","USD 180万","INVOICE PAYMENT"],["2026-10-24","EUR 120万","EXPORT GOODS"],["2026-10-08","JPY 9,800万","EQUIPMENT"]]}]},
+  group:{title:"集团公司",total:"¥2.10亿",items:[{id:"GR001",name:"远航科技集团有限公司",amount:"¥1.36亿",share:"64.8%",txns:"58笔",purpose:"集团资金调拨",trend:"季末高峰",keywords:"集团调拨 · 资金归集 · 往来款",samples:[["2026-09-30","¥2,100万","集团资金调拨"],["2026-06-30","¥1,860万","季末流动性安排"],["2026-03-31","¥1,720万","集团往来款"]]},{id:"GR002",name:"远航新能源香港有限公司",amount:"¥0.74亿",share:"35.2%",txns:"38笔",purpose:"境外集团往来",trend:"↑ 16%",keywords:"INTERCOMPANY · CAPITAL · HK",samples:[["2026-10-12","USD 280万","INTERCOMPANY"],["2026-09-28","USD 240万","CAPITAL ARRANGEMENT"],["2026-08-18","USD 190万","GROUP TRANSFER"]]}]}
+};
+const fallbackFlowItems={otherIn:["退税款","利息收入","融资款"],supplier:["核心设备供应商","工程服务商","原材料供应商"],sameBank:["工商银行同名账户","中国银行同名账户","招商银行同名账户"],investment:["越南工厂建设","海外设备采购","境外顾问服务"],dividend:["集团股东 A","集团股东 B","员工持股平台"],tax:["税务机关","工资代发","其他经营支出"]};
+function renderCounterpartyDetail(group,item,index){
+  const rows=item.samples.map((row,txIndex)=>`<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td><button data-tx-index="${txIndex}">查看原始流水</button></td></tr>`).join("");
+  document.querySelector("#counterpartyDetail").innerHTML=`<div class="cp-title"><div><span>${item.id}</span><h3>${item.name}</h3><p>${item.purpose}</p></div><b>${item.amount}</b></div><div class="cp-kpis"><div><span>组内占比</span><strong>${item.share}</strong></div><div><span>交易笔数</span><strong>${item.txns}</strong></div><div><span>12个月趋势</span><strong>${item.trend}</strong></div></div><div class="cp-keywords"><span>附言关键词</span><p>${item.keywords}</p></div><div class="mini-trend"><i style="height:36%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:61%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:83%"></i><i style="height:76%"></i><i style="height:92%"></i><i style="height:81%"></i><i style="height:100%"></i></div><div class="transaction-samples"><div class="list-head"><span>代表性交易</span><small>最近 3 笔</small></div><table><thead><tr><th>日期</th><th>金额</th><th>交易附言</th><th>证据</th></tr></thead><tbody>${rows}</tbody></table></div><div class="cp-ai"><span>AI 解读</span><p>${index===0&&group.title==="国内客户"?"该客户是最大的国内回款来源，回款稳定且增长较快。约 68% 的回款会在 5 天内转化为供应商付款，是现金流预测的核心先行指标。":"该交易对手的金额、频率及附言可用于解释客户现金流变化，并形成下一期流入预测。"}</p></div>`;
+  document.querySelectorAll("#counterpartyDetail [data-tx-index]").forEach(button=>button.addEventListener("click",()=>{
+    const row=item.samples[Number(button.dataset.txIndex)];
+    document.querySelector("#transactionTitle").textContent=`${item.name} · 交易流水证据`;
+    document.querySelector("#transactionDocument").innerHTML=`<div><span>交易日期</span><strong>${row[0]}</strong></div><div><span>交易金额</span><strong>${row[1]}</strong></div><div><span>交易方向</span><strong>IN · 收款</strong></div><div><span>交易对手编号</span><strong>${item.id}</strong></div><div class="wide"><span>交易对手名称</span><strong>${item.name}</strong></div><div class="wide"><span>交易附言原文</span><strong>${row[2]}</strong></div><div><span>模拟流水号</span><strong>TXN-${row[0].replaceAll("-","")}-${String(Number(button.dataset.txIndex)+1).padStart(3,"0")}</strong></div><div><span>AI 分类</span><strong>${item.purpose}</strong></div>`;
+    document.querySelector("#transactionDialog").showModal();
+  }));
+}
+function openFlowExplorer(key){
+  let group=flowGroups[key];
+  if(!group){
+    const labels=fallbackFlowItems[key]||["明细类别 A","明细类别 B","其他明细"];
+    group={title:document.querySelector(`[data-node="${key}"] b`)?.textContent||"资金节点",total:document.querySelector(`[data-node="${key}"] strong`)?.textContent||"",items:labels.map((name,index)=>({id:`FLOW-${index+1}`,name,amount:["¥2.48亿","¥1.76亿","¥0.92亿"][index],share:["40.0%","28.4%","14.8%"][index],txns:["386笔","241笔","108笔"][index],purpose:"按交易对手及交易附言自动归类",trend:index===0?"↑ 14%":"稳定",keywords:"付款 · 结算 · 项目",samples:[["2026-10-28","¥680万","业务结算"],["2026-10-16","¥420万","项目付款"],["2026-09-29","¥390万","合同款"]]}))};
+  }
+  document.querySelector("#explorerEmpty").classList.add("hidden");
+  document.querySelector("#explorerBody").classList.remove("hidden");
+  document.querySelector("#flowBreadcrumb").innerHTML=`<button data-root-flow>总体资金流</button><i>›</i><b>${group.title}</b><i>›</i><strong>具体交易对手</strong>`;
+  document.querySelector("#counterpartyList").innerHTML=group.items.map((item,index)=>`<button class="counterparty-item ${index===0?"active":""}" data-cp-index="${index}"><div><b>${item.name}</b><small>${item.id} · ${item.purpose}</small></div><span><strong>${item.amount}</strong><small>${item.share} · ${item.txns}</small></span></button>`).join("");
+  renderCounterpartyDetail(group,group.items[0],0);
+  document.querySelectorAll(".counterparty-item").forEach(button=>button.addEventListener("click",()=>{
+    document.querySelectorAll(".counterparty-item").forEach(x=>x.classList.remove("active"));
+    button.classList.add("active");
+    const index=Number(button.dataset.cpIndex);
+    renderCounterpartyDetail(group,group.items[index],index);
+    document.querySelector("#flowBreadcrumb strong").textContent=group.items[index].name;
+  }));
+  document.querySelector("#flowExplorer").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+document.querySelectorAll(".money-flow-map [data-flow]").forEach(node=>node.addEventListener("click",()=>{
+  document.querySelectorAll(".money-flow-map [data-flow]").forEach(x=>x.classList.remove("active"));
+  node.classList.add("active");
+  const title=node.querySelector("b,span")?.textContent||"资金节点";
+  document.querySelector("#flowDetail").innerHTML=`<span>${title}</span><p>${node.dataset.flow}。${node.dataset.node?"下方已展开具体交易对手，可继续点击查看单笔交易证据。":"该结论可继续下钻到交易流水、客户关系及交易附言证据。"}</p>`;
+  if(node.dataset.node)openFlowExplorer(node.dataset.node);
+}));
+document.querySelector("#closeExplorer").addEventListener("click",()=>{
+  document.querySelector("#explorerBody").classList.add("hidden");
+  document.querySelector("#explorerEmpty").classList.remove("hidden");
+  document.querySelector("#flowBreadcrumb").innerHTML="<b>总体资金流</b><i>›</i><strong>选择任意节点继续探索</strong>";
+});
+const transactionDialog=document.querySelector("#transactionDialog");
+document.querySelector(".transaction-close").addEventListener("click",()=>transactionDialog.close());
+transactionDialog.addEventListener("click",event=>{if(event.target===transactionDialog)transactionDialog.close();});
+document.querySelectorAll(".flow-period button").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll(".flow-period button").forEach(x=>x.classList.remove("active"));
+  button.classList.add("active");
+  const short=button.textContent.includes("3个月");
+  document.querySelector("#flowDetail").innerHTML=short
+    ?"<span>最近3个月</span><p>流入约 ¥4.18亿、流出约 ¥3.92亿；越南工厂相关付款占比较过去12个月提升4.8个百分点。</p>"
+    :"<span>最近12个月</span><p>流入约 ¥14.95亿、流出约 ¥13.80亿；供应商结算和同名划转构成主要资金用途。</p>";
+  showToast(`资金流向已切换为${button.textContent}`);
+}));
+
+const observer=new IntersectionObserver(entries=>{const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item.dataset.target===visible.target.id));},{rootMargin:"-20% 0px -65% 0px",threshold:[0,.15,.4]});
+["reportSummary","productExam","aiExam","fundFlowChapter","expertView"].forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el);});
+
+</script>
+</body>
+</html>
